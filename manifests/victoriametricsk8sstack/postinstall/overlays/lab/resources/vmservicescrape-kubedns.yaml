@@ -1,0 +1,17 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: kubedns
+  namespace: victoriametrics-restricted
+spec:
+  selector:
+    matchLabels:
+      kubernetes.io/name: CoreDNS
+  namespaceSelector:
+    matchNames:
+    - kube-system
+  endpoints:
+  - port: metrics
+    relabelConfigs:
+    - targetLabel: job
+      replacement: coredns # needed for dotdc/grafana-dashboards-kubernetes

@@ -3,5 +3,14 @@ kind: Kustomization
 resources:
 - resources/httproute-victorialogs.yaml
 - resources/httproute-victoriametrics.yaml
-- resources/httproute-victoriatraces.yaml
 - resources/httproute-victoriametricsagent.yaml
+- resources/httproute-victoriatraces.yaml
+- resources/vmnodescrape-kubelet.yaml
+- resources/vmnodescrape-kubeletcadvisor.yaml
+- resources/vmpodscrape-ztunnel.yaml
+- resources/vmservicescrape-istiod.yaml
+- resources/vmservicescrape-kubeapiserver.yaml
+- resources/vmservicescrape-kubedns.yaml
+- resources/vmservicescrape-kubestatemetrics.yaml
+- resources/vmservicescrape-prometheusnodeexporter.yaml
+- resources/vmservicescrape-victoriametricsoperator.yaml

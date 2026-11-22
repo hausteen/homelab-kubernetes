@@ -1,0 +1,14 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: victoriametricsoperator
+  namespace: victoriametrics-restricted
+spec:
+  endpoints:
+  - port: http
+  namespaceSelector:
+    matchNames:
+    - victoriametrics-restricted
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vmoperator

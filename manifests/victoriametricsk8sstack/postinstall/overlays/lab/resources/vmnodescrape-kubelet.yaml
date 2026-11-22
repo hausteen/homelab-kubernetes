@@ -1,0 +1,17 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMNodeScrape
+metadata:
+  name: kubelet
+  namespace: victoriametrics-restricted
+spec: # vmnodescrape targets the kubelet port by default
+  path: /metrics
+  scheme: https
+  bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+  tlsConfig:
+    caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    insecureSkipVerify: true
+  # relabelConfigs:
+  # - targetLabel: job
+  #   replacement: kubernetes-nodes
+  # - action: labelmap
+  #   regex: __meta_kubernetes_node_label_(.+)

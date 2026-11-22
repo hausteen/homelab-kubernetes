@@ -1,0 +1,18 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: kubestatemetrics
+  namespace: victoriametrics-restricted
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kube-state-metrics
+  namespaceSelector:
+    matchNames:
+    - kube-state-metrics
+  endpoints:
+  - port: http
+    honorLabels: true
+    relabelConfigs:
+    - targetLabel: job
+      replacement: kube-state-metrics # needed for dotdc/grafana-dashboards-kubernetes

@@ -1,0 +1,14 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: ztunnel
+  namespace: victoriametrics-restricted
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ztunnel
+  namespaceSelector:
+    matchNames:
+    - istio-system
+  podMetricsEndpoints:
+  - targetPort: 15020

@@ -1,0 +1,21 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: prometheusnodeexporter
+  namespace: victoriametrics-restricted
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: prometheus-node-exporter
+  namespaceSelector:
+    matchNames:
+    - prometheus-node-exporter
+  endpoints:
+  - port: metrics
+    relabelConfigs:
+    - targetLabel: job
+      replacement: node-exporter # "node-exporter" needed for dotdc/grafana-dashboards-kubernetes
+    - action: replace # https://github.com/dotdc/grafana-dashboards-kubernetes#broken-panels-on-k8s-views-nodes-due-to-the-nodename-label
+      sourceLabels:
+      - __meta_kubernetes_pod_node_name
+      targetLabel: nodename

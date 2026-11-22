@@ -1,0 +1,36 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMNodeScrape
+metadata:
+  name: kubeletcadvisor
+  namespace: victoriametrics-restricted
+spec: # vmnodescrape targets the kubelet port by default
+  path: /metrics/cadvisor
+  scheme: https
+  bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+  tlsConfig:
+    caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    insecureSkipVerify: true
+  # relabelConfigs:
+  # - targetLabel: job
+  #   replacement: kubernetes-nodes-cadvisor
+  # - action: labelmap
+  #   regex: __meta_kubernetes_node_label_(.+)
+  # metricRelabelConfigs:
+  # - action: replace
+  #   sourceLabels: [pod]
+  #   regex: "(.+)"
+  #   targetLabel: pod_name
+  #   replacement: "$1"
+  # - action: replace
+  #   sourceLabels: [container]
+  #   regex: "(.+)"
+  #   targetLabel: container_name
+  #   replacement: "$1"
+  # - action: replace
+  #   targetLabel: name
+  #   replacement: "k8s_stub"
+  # - action: replace
+  #   sourceLabels: [id]
+  #   regex: "^/system\\.slice/(.+)\\.service$"
+  #   targetLabel: systemd_service_name
+  #   replacement: "$1"
