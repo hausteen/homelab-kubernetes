@@ -4,6 +4,6 @@ metadata:
   name: default
   labels:
     istio.io/dataplane-mode: ambient
-    # istio.io/use-waypoint: waypoint
+    # istio.io/use-waypoint: istio-waypoint
 
 # i don't have anywhere else to put this file right now
