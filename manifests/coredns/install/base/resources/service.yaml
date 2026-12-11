@@ -3,7 +3,11 @@ kind: Service
 metadata:
   name: coredns
   namespace: coredns
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.30.2
+    lbipam.cilium.io/ips: 192.168.30.2
 spec:
+  type: LoadBalancer # i'm intentionally exposing this outside the cluster since istio cant deal with udp traffic
   selector:
     app: coredns
   ports:

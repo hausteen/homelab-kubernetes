@@ -4,9 +4,9 @@ metadata:
   name: coredns-zonefile
   namespace: coredns
 data:
-  home.hunt.internal: |
+  hunt.internal: |
     ; ------------------------------------------------------------------------------------------------------------------------------------------
-    ; zone file for: home.hunt.internal.
+    ; zone file for: hunt.internal.
     ; note: .internal is reserved by icann for private use networks
     ; format: rfc 1035 master file
     ; a single record's structure = NAME TTL CLASS TYPE RDATA
@@ -14,12 +14,12 @@ data:
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; origin and default ttl (in seconds) for records without an explicit ttl
     ; note: the origin is the base fqdn. a standalone @ symbol below is shorthand for the origin.
-    $ORIGIN home.hunt.internal.
+    $ORIGIN hunt.internal.
     $TTL 3600
 
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; SOA (start of authority) record. There is only 1 SOA.
-    @                               IN      SOA     ns1.home.hunt.internal. hostmaster.home.hunt.internal. (
+    @                               IN      SOA     ns1.hunt.internal. hostmaster.hunt.internal. (
                                                     2026082701     ; serial (yyyymmddnn)  - coredns reloads the zone when this number changes
                                                     7200           ; refresh              - 2 hours
                                                     3600           ; update retry         - 1 hour
@@ -29,14 +29,16 @@ data:
 
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; NS (name server) records
-    @                               IN      NS      ns1.home.hunt.internal.
+    @                               IN      NS      ns1.hunt.internal.
 
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; A records
     ; an A record is very important to have for NS records so don't delete it. it solves a chicken and egg problem.
     ns1                             IN      A       192.168.30.2
-    hubble                          IN      A       192.168.30.2
-    *                               IN      A       192.168.30.2
+    dhcp                            IN      A       192.168.30.3
+    *.home                          IN      A       192.168.30.10
+    *.lab                           IN      A       192.168.30.20
+    *.testing                       IN      A       192.168.30.30
 
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; TXT records

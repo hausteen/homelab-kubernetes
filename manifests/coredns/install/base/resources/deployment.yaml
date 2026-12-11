@@ -4,14 +4,14 @@ metadata:
   name: coredns
   namespace: coredns
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: coredns
   template:
     metadata:
-      annotations:
-        ambient.istio.io/dns-capture: "false" # needed at the pod level. this makes it so that ztunnel does not try to proxy dns traffic and clobber my service
+      # annotations:
+        # ambient.istio.io/dns-capture: "false" # needed at the pod level. this makes it so that ztunnel does not try to proxy dns traffic and clobber my service
       labels:
         app: coredns
     spec:
@@ -40,7 +40,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: coredns
-        image: coredns/coredns:1.14.7
+        image: coredns/coredns:1.15.0
         command:
         - /coredns
         args:
@@ -100,7 +100,7 @@ spec:
             memory: 128Mi
           requests:
             cpu: 100m
-            memory: 128Mi
+            memory: 50Mi
       volumes:
       - name: corefile
         configMap:
