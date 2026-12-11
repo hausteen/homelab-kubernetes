@@ -1,0 +1,8 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: clusteringress-frontdoor
+  namespace: gatewayapi
+spec:
+  dnsNames:
+  - "*.testing.hunt.internal"

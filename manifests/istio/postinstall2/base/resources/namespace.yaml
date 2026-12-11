@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gatewayapi
+  # labels:
+    # istsio.io/dataplane-mode: ambient
+    # istio.io/use-waypoint: waypoint
+# north south gateways will always stay outside the mesh.
+# istio wont let them be in the mesh even if you set the labels.

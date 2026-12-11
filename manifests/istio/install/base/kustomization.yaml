@@ -11,3 +11,5 @@ resources:
 - resources/helmrelease-istio-istiod.yaml
 - resources/helmrelease-istio-cni.yaml
 - resources/helmrelease-istio-ztunnel.yaml
+- resources/configmap-gatewayclass-istio.yaml
+- resources/configmap-gatewayclass-istio-waypoint.yaml
