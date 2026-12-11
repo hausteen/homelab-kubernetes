@@ -6,5 +6,5 @@ metadata:
 spec:
   infrastructure:
     annotations:
-      metallb.io/loadBalancerIPs: 192.168.30.3 # needed at the service level. this allows metallb to provide the ip I want to the service.
-      lbipam.cilium.io/ips: 192.168.30.3 # needed at the service level. this allows cilium to provide the ip I want to the service.
+      metallb.io/loadBalancerIPs: 192.168.30.20 # needed at the service level. this allows metallb to provide the ip I want to the service.
+      lbipam.cilium.io/ips: 192.168.30.20 # needed at the service level. this allows cilium to provide the ip I want to the service.
