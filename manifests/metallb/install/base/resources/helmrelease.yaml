@@ -37,6 +37,8 @@ spec:
             - matchExpressions:
               - key: node-role.kubernetes.io/control-plane
                 operator: DoesNotExist
+    frrk8s:
+      enabled: false # disable frr-k8s until bgp is needed
     frr-k8s:
       frrk8s:
         affinity:
