@@ -1,7 +1,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: certmanager
+  name: cert-manager
   namespace: cert-manager
 spec:
   interval: 15m
@@ -19,11 +19,11 @@ spec:
     strategy:
       name: RetryOnFailure
       retryInterval: 5m
-  releaseName: certmanager
+  releaseName: cert-manager
   targetNamespace: cert-manager
   chartRef:
     kind: OCIRepository
-    name: certmanager
+    name: cert-manager
     namespace: cert-manager
   values:
     crds:
