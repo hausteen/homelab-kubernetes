@@ -73,7 +73,7 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/metallb/install/overlays/home
+  path: manifests/metallb/postinstall/overlays/home
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
