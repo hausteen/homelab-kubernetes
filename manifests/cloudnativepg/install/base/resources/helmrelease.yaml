@@ -1,7 +1,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: cloudnativepg
+  name: cnpg
   namespace: cnpg-system
 spec:
   interval: 15m
@@ -19,11 +19,11 @@ spec:
     strategy:
       name: RetryOnFailure
       retryInterval: 5m
-  releaseName: cloudnative-pg
+  releaseName: cnpg
   targetNamespace: cnpg-system
   chartRef:
     kind: HelmChart
-    name: cloudnativepg
+    name: cnpg
     namespace: cnpg-system
   values:
     config:

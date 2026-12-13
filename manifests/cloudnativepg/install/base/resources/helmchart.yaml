@@ -1,13 +1,13 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmChart
 metadata:
-  name: cloudnativepg
+  name: cnpg
   namespace: cnpg-system
 spec:
   chart: cloudnative-pg
   version: "0.29.x"
   sourceRef:
     kind: HelmRepository
-    name: cloudnativepg
+    name: cnpg
   interval: 24h
   reconcileStrategy: ChartVersion
