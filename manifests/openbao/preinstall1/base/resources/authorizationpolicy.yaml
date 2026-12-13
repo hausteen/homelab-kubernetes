@@ -1,0 +1,22 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: same-namespace-and-cnpg
+  namespace: openbao
+spec:
+  action: ALLOW
+  rules:
+    # Normal same-namespace communication
+  - from:
+    - source:
+        namespaces:
+        - openbao
+    # CNPG operator management traffic
+  - from:
+    - source:
+        namespaces:
+        - cnpg-system
+    to:
+    - operation:
+        ports:
+        - "8000"
