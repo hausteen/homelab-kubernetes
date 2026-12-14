@@ -259,7 +259,7 @@ spec:
               operation = "update"
               path = "auth/kubernetes/role/kv1-rw"
               data = {
-                bound_service_account_names = ["externalsecretsoperator"]
+                bound_service_account_names = ["external-secrets"]
                 bound_service_account_namespaces = ["external-secrets"]
                 token_policies = ["kv1-rw"]
                 # token_policies = ["kv1-rw", "long-complex-password"]
