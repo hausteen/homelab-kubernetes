@@ -1,13 +1,13 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmChart
 metadata:
-  name: externalsecretsoperator
+  name: external-secrets
   namespace: external-secrets
 spec:
   chart: external-secrets
-  version: "2.13.x"
+  version: "2.15.x"
   sourceRef:
     kind: HelmRepository
-    name: externalsecretsoperator
+    name: external-secrets
   interval: 24h
   reconcileStrategy: ChartVersion
