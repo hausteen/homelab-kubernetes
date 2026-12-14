@@ -95,26 +95,130 @@ spec:
   wait: true
   path: manifests/istio/postinstall1/overlays/testing
 ...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: istio-postinstall2
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: istio-install
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/istio/postinstall2/overlays/testing
-# ...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: istio-postinstall2
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: istio-install
+    namespace: flux-system
+  - name: certmanager-postinstall2
+    namespace: flux-system
+  - name: metallb-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/istio/postinstall2/overlays/testing
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: metallb-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/metallb/install/overlays/home
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: metallb-postinstall
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: metallb-install
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/metallb/postinstall/overlays/home
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: certmanager-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/certmanager/install/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: certmanager-postinstall1
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: certmanager-install
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/certmanager/postinstall1/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: certmanager-postinstall2
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: certmanager-postinstall1
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/certmanager/postinstall2/overlays/lab
+...
 # ---
 # apiVersion: kustomize.toolkit.fluxcd.io/v1
 # kind: Kustomization
