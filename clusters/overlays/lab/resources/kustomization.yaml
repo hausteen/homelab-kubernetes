@@ -39,7 +39,7 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cilium-install
+  name: istio-preinstall
   namespace: flux-system
 spec:
   dependsOn:
@@ -53,17 +53,17 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/cilium/install/overlays/lab
+  path: manifests/istio/preinstall/overlays/lab
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cilium-postinstall1
+  name: istio-install
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: istio-preinstall
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -73,19 +73,17 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/cilium/postinstall1/overlays/lab
+  path: manifests/istio/install/overlays/lab
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cilium-postinstall2
+  name: istio-postinstall1
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
-    namespace: flux-system
-  - name: nginxgatewayfabric-postinstall
+  - name: istio-install
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -95,7 +93,71 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/cilium/postinstall2/overlays/lab
+  path: manifests/istio/postinstall1/overlays/lab
+...
+# ---
+# apiVersion: kustomize.toolkit.fluxcd.io/v1
+# kind: Kustomization
+# metadata:
+#   name: istio-postinstall2
+#   namespace: flux-system
+# spec:
+#   dependsOn:
+#   - name: istio-install
+#     namespace: flux-system
+#   - name: certmanager-postinstall2
+#     namespace: flux-system
+#   - name: metallb-postinstall
+#     namespace: flux-system
+#   sourceRef:
+#     kind: GitRepository
+#     name: flux-system
+#     namespace: flux-system
+#   interval: 10m
+#   timeout: 5m
+#   prune: true
+#   wait: true
+#   path: manifests/istio/postinstall2/overlays/lab
+# ...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: metallb-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/metallb/install/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: metallb-postinstall
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: metallb-install
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/metallb/postinstall/overlays/lab
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -105,7 +167,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: fluxoperator-postinstall
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -207,7 +269,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: fluxoperator-postinstall
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -245,31 +307,11 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: nginxgatewayfabric-preinstall
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: fluxoperator-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/nginxgatewayfabric/preinstall/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: nginxgatewayfabric-install
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: metallb-postinstall
     namespace: flux-system
   - name: nginxgatewayfabric-preinstall
     namespace: flux-system
@@ -309,113 +351,11 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: coredns-preinstall
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: cilium-install
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/coredns/preinstall/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: coredns-install
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: coredns-preinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/coredns/install/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: coredns-postinstall
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: coredns-install
-    namespace: flux-system
-  - name: nginxgatewayfabric-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/coredns/postinstall/overlays/lab
-...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: istio-install
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: cilium-install
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/istio/install/overlays/lab
-# ...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: istio-postinstall
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: istio-install
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/istio/postinstall/overlays/lab
-# ...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: cloudnativepg-install
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: fluxoperator-postinstall
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -435,7 +375,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: fluxoperator-postinstall
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -673,7 +613,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: cilium-install
+  - name: fluxoperator-postinstall
     namespace: flux-system
   - name: longhorn-install
     namespace: flux-system
