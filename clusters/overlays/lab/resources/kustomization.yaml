@@ -313,8 +313,6 @@ spec:
   dependsOn:
   - name: metallb-postinstall
     namespace: flux-system
-  - name: nginxgatewayfabric-preinstall
-    namespace: flux-system
   sourceRef:
     kind: GitRepository
     name: flux-system
