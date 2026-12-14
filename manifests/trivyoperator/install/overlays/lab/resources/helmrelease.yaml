@@ -1,7 +1,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: trivyoperator
+  name: trivy-operator
   namespace: trivy-system
 spec:
   interval: 15m
@@ -19,11 +19,11 @@ spec:
     strategy:
       name: RetryOnFailure
       retryInterval: 5m
-  releaseName: trivyoperator
+  releaseName: trivy-operator
   targetNamespace: trivy-system
   chartRef:
     kind: HelmChart
-    name: trivyoperator
+    name: trivy-operator
     namespace: trivy-system
   values:
     targetNamespaces: ""

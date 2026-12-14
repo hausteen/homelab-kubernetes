@@ -1,13 +1,13 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmChart
 metadata:
-  name: trivyoperator
+  name: trivy-operator
   namespace: trivy-system
 spec:
   chart: trivy-operator
   version: "0.37.x"
   sourceRef:
     kind: HelmRepository
-    name: aquasecurity
+    name: aqua
   interval: 24h
   reconcileStrategy: ChartVersion
