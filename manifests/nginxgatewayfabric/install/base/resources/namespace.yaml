@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: nginx-gateway-fabric
+  name: nginx-gateway
   labels:
     istio.io/dataplane-mode: ambient
     # istio.io/use-waypoint: waypoint
