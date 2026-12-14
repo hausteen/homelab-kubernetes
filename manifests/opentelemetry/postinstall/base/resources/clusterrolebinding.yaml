@@ -5,7 +5,7 @@ metadata: # needed for k8s attributes processor, kubeletstats receiver, k8s clus
 subjects:
 - kind: ServiceAccount
   name: opentelemetry-collector
-  namespace: opentelemetry
+  namespace: open-telemetry
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole

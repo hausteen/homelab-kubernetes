@@ -2,12 +2,12 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmChart
 metadata:
   name: opentelemetry-operator
-  namespace: opentelemetry
+  namespace: open-telemetry
 spec:
   chart: opentelemetry-operator
   version: "0.128.x"
   sourceRef:
     kind: HelmRepository
-    name: opentelemetry
+    name: open-telemetry
   interval: 24h
   reconcileStrategy: ChartVersion

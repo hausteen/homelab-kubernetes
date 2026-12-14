@@ -2,7 +2,7 @@ apiVersion: opentelemetry.io/v1beta1
 kind: OpenTelemetryCollector
 metadata:
   name: opentelemetry-collector-deployment
-  namespace: opentelemetry
+  namespace: open-telemetry
 spec:
   mode: deployment
   replicas: 1

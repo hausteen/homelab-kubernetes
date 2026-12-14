@@ -2,7 +2,7 @@ apiVersion: opentelemetry.io/v1beta1
 kind: OpenTelemetryCollector
 metadata:
   name: opentelemetry-collector-daemonset
-  namespace: opentelemetry
+  namespace: open-telemetry
 spec:
   mode: daemonset
   serviceAccount: opentelemetry-collector
@@ -50,7 +50,7 @@ spec:
       k8s_leader_elector: # needed for k8s cluster receiver, k8s objects receiver.
         auth_type: serviceAccount
         lease_name: opentelemetry-collector-leader
-        lease_namespace: opentelemetry
+        lease_namespace: open-telemetry
         lease_duration: 15s
         renew_deadline: 10s
         retry_period: 2s

@@ -2,7 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: opentelemetry-operator
-  namespace: opentelemetry
+  namespace: open-telemetry
 spec:
   interval: 15m
   timeout: 5m
@@ -20,11 +20,11 @@ spec:
       name: RetryOnFailure
       retryInterval: 5m
   releaseName: opentelemetry-operator
-  targetNamespace: opentelemetry
+  targetNamespace: open-telemetry
   chartRef:
     kind: HelmChart
     name: opentelemetry-operator
-    namespace: opentelemetry
+    namespace: open-telemetry
   values:
     manager:
       collectorImage:
