@@ -4,7 +4,7 @@ metadata:
   name: clusteringress-frontdoor
   namespace: gatewayapi
 spec:
-  gatewayClassName: ngf
+  gatewayClassName: nginx
   infrastructure:
     annotations:
       # these are each applied to the service, the deployment, and the pods when using nginx gateway fabric as the implementation.

@@ -27,7 +27,7 @@ spec:
     namespace: nginx-gateway
   values:
     nginxGateway: # ngf control plane configuration. these are global settings here.
-      gatewayClassName: ngf # nginx gateway fabric only supports 1 gateway class as of 13 may 2026 and the default one is called 'nginx'. the chart creates it for us. i've renamed it to ngf.
+      # gatewayClassName: nginx # nginx gateway fabric only supports 1 gateway class as of 13 may 2026 and the default one is called 'nginx'. the chart creates it for us.
       replicas: 2
       gwAPIExperimentalFeatures:
         enable: false
