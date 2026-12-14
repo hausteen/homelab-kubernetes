@@ -137,7 +137,7 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/metallb/install/overlays/home
+  path: manifests/metallb/install/overlays/testing
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -157,7 +157,7 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/metallb/postinstall/overlays/home
+  path: manifests/metallb/postinstall/overlays/testing
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -177,7 +177,7 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/certmanager/install/overlays/lab
+  path: manifests/certmanager/install/overlays/testing
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -197,7 +197,7 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/certmanager/postinstall1/overlays/lab
+  path: manifests/certmanager/postinstall1/overlays/testing
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -217,7 +217,7 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/certmanager/postinstall2/overlays/lab
+  path: manifests/certmanager/postinstall2/overlays/testing
 ...
 # ---
 # apiVersion: kustomize.toolkit.fluxcd.io/v1
