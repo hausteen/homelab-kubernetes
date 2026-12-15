@@ -2,7 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: authentik
-  namespace: authentik # putting this in authentik intentionally so that the valuesFrom secret can be used
+  namespace: authentik
 spec:
   interval: 15m
   timeout: 5m
@@ -27,7 +27,7 @@ spec:
     namespace: authentik
   values:
     global:
-      securityContext: # pod level
+      securityContext:
         runAsNonRoot: true
         runAsGroup: 1000
         runAsUser: 1000
@@ -41,17 +41,13 @@ spec:
         enabled: false
       disable_update_check: true
       disable_startup_analytics: true
-      postgresql:
+      postgresql: # security is handled by the service mesh
         host: authentik-db-rw.authentik.svc.cluster.local
         port: 5432
         name: app # database name
         user: app # username
-        # sslmode: verify-full
-        # sslrootcert: /certs/ca.crt
-        # sslcert: /certs/tls.crt # using mtls authentication instead of a password
-        # sslkey: /certs/tls.key
     server:
-      replicas: 2
+      replicas: 1
       containerSecurityContext:
         allowPrivilegeEscalation: false
         capabilities:
@@ -59,29 +55,8 @@ spec:
           - ALL
         seccompProfile:
           type: RuntimeDefault
-      # volumeMounts:
-      # - name: certificates
-      #   mountPath: /certs
-      #   readOnly: true
-      # volumes:
-      # - name: certificates
-      #   projected:
-      #     defaultMode: 0600
-      #     sources:
-      #     - configMap:
-      #         name: huntinternal-trustbundle
-      #         items:
-      #         - key: ca.crt
-      #           path: ca.crt
-      #     - secret:
-      #         name: authentik-server-tls
-      #         items:
-      #         - key: tls.crt
-      #           path: tls.crt
-      #         - key: tls.key
-      #           path: tls.key
     worker:
-      replicas: 2
+      replicas: 1
       containerSecurityContext:
         allowPrivilegeEscalation: false
         capabilities:
@@ -89,27 +64,6 @@ spec:
           - ALL
         seccompProfile:
           type: RuntimeDefault
-      # volumeMounts:
-      # - name: certificates
-      #   mountPath: /certs
-      #   readOnly: true
-      # volumes:
-      # - name: certificates
-      #   projected:
-      #     defaultMode: 0600
-      #     sources:
-      #     - configMap:
-      #         name: huntinternal-trustbundle
-      #         items:
-      #         - key: ca.crt
-      #           path: ca.crt
-      #     - secret:
-      #         name: authentik-server-tls
-      #         items:
-      #         - key: tls.crt
-      #           path: tls.crt
-      #         - key: tls.key
-      #           path: tls.key
     postgresql:
       enabled: false # do not enable the builtin postgres chart
   valuesFrom:

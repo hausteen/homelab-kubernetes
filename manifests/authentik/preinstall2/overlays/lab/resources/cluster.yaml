@@ -5,13 +5,8 @@ metadata:
   namespace: authentik
 spec:
   instances: 3
-  # certificates:
-  #   serverCASecret: authentik-db-tls-server
-  #   serverTLSSecret: authentik-db-tls-server
-  #   clientCASecret: authentik-db-tls-server
-  #   replicationTLSSecret: authentik-db-tls-replication
   postgresql:
-    pg_hba:
+    pg_hba: # security is handled by the service mesh
     - hostnossl app app 0.0.0.0/0 trust # type database user address auth-method [auth-options]
   storage:
     pvcTemplate:

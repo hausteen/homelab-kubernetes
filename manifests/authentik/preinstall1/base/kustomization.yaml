@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - resources/namespace.yaml
 - resources/authorizationpolicy.yaml
+- resources/peerauthentication.yaml
 - resources/role.yaml
 - resources/rolebinding.yaml
 - resources/job.yaml
