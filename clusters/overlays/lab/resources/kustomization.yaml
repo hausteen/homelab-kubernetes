@@ -554,7 +554,7 @@ spec:
   - apiVersion: postgresql.cnpg.io/v1
     kind: Cluster
     name: pocketid-db
-    namespace: pocket-id
+    namespace: pocketid
   healthCheckExprs:
   - apiVersion: postgresql.cnpg.io/v1
     kind: Cluster
