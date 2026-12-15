@@ -2,11 +2,11 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: pocketid-server-encryptionkey-creation
-  namespace: pocket-id
+  namespace: pocketid
 subjects:
 - kind: ServiceAccount
   name: default
-  namespace: pocket-id
+  namespace: pocketid
 roleRef:
   kind: Role
   name: pocketid-server-encryptionkey-creation

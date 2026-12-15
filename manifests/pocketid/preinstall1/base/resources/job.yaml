@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: pocketid-server-encryptionkey-creation
-  namespace: pocket-id
+  namespace: pocketid
 spec:
   template:
     spec:

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: pocketid
-  namespace: pocket-id
+  namespace: pocketid
 spec:
   selector:
     matchLabels:
@@ -89,7 +89,7 @@ spec:
   volumeClaimTemplates:
   - metadata:
       name: data-volume
-      namespace: pocket-id
+      namespace: pocketid
     spec:
       storageClassName: withoutreplication
       accessModes:

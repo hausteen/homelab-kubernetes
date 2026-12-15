@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: pocketid-server-routing-dashboard
-  namespace: pocket-id
+  namespace: pocketid
 spec:
   parentRefs:
   - name: clusteringress-frontdoor

@@ -2,7 +2,7 @@ apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
   name: same-namespace-and-cnpg
-  namespace: pocket-id
+  namespace: pocketid
 spec:
   action: ALLOW
   rules:
@@ -10,7 +10,7 @@ spec:
   - from:
     - source:
         namespaces:
-        - pocket-id
+        - pocketid
     # CNPG operator management traffic
   - from:
     - source:
