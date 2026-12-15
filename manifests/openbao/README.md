@@ -1,3 +1,12 @@
+| Folder (Path) | Depends On (Path) | What It Gives You |
+| ------------- | ----------------- | ----------------- |
+| openbao/preinstall1 | istio/install, externalsecretsoperator/install | istio mtls and auth policy, openbao encryption keys, openbao admin password |
+| openbao/preinstall2 | openbao/preinstall1, cloudnativepg/install, longhorn/install | cnpg database |
+| openbao/install | openbao/preinstall2 | openbao server |
+| openbao/postinstall | openbao/install, istio/postinstall2 or nginxgatewayfabric/postinstall | httproute to openbao server |
+
+---
+
 To setup oidc connector for openbao:
 Download the huntinternal certificate authority certificate from within the cluster.
     k kubeconfig get cm huntinternal-trustbundle -n trust-manager -o jsonpath="{.data.ca\.crt}" > ~/Downloads/ca.crt
