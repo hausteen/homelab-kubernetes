@@ -35,3 +35,6 @@ spec:
     autoscaleEnabled: false
     global:
       nativeNftables: true
+    resources:
+      requests:
+        memory: 512Mi # the default is asking for way too much for my size of cluster

@@ -6,3 +6,6 @@ metadata:
 spec:
   interval: 12h
   url: https://blob.istio.io/istio-release/charts
+
+# https://github.com/istio/istio/tree/master/manifests/charts
+# this allows me to see the helm charts without using helm.
