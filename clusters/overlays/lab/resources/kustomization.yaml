@@ -95,30 +95,30 @@ spec:
   wait: true
   path: manifests/istio/postinstall1/overlays/lab
 ...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: istio-postinstall2
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: istio-install
-#     namespace: flux-system
-#   - name: certmanager-postinstall2
-#     namespace: flux-system
-#   - name: metallb-postinstall
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/istio/postinstall2/overlays/lab
-# ...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: istio-postinstall2
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: istio-install
+    namespace: flux-system
+  - name: certmanager-postinstall1
+    namespace: flux-system
+  - name: metallb-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/istio/postinstall2/overlays/lab
+...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -291,7 +291,7 @@ spec:
   dependsOn:
   - name: longhorn-install
     namespace: flux-system
-  - name: nginxgatewayfabric-postinstall
+  - name: istio-postinstall2
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -302,48 +302,6 @@ spec:
   prune: true
   wait: true
   path: manifests/longhorn/postinstall/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: nginxgatewayfabric-install
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: metallb-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/nginxgatewayfabric/install/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: nginxgatewayfabric-postinstall
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: certmanager-postinstall1
-    namespace: flux-system
-  - name: nginxgatewayfabric-install
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/nginxgatewayfabric/postinstall/overlays/lab
 ...
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -369,154 +327,11 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: externalsecretsoperator-install
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: fluxoperator-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/externalsecretsoperator/install/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: externalsecretsoperator-postinstall
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: externalsecretsoperator-install
-    namespace: flux-system
-  - name: openbao-install
-    namespace: flux-system
-  - name: trustmanager-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/externalsecretsoperator/postinstall/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: openbao-preinstall1
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: certmanager-postinstall1
-    namespace: flux-system
-  - name: externalsecretsoperator-install
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/openbao/preinstall1/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: openbao-preinstall2
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: openbao-preinstall1
-    namespace: flux-system
-  - name: cloudnativepg-install
-    namespace: flux-system
-  - name: longhorn-install
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 10m
-  prune: true
-  wait: false # flux doesn't know how to monitor a cnpg cluster correctly by default. solution is to use a manual health check and expression
-  healthChecks:
-  - apiVersion: postgresql.cnpg.io/v1
-    kind: Cluster
-    name: openbao-db
-    namespace: openbao
-  healthCheckExprs:
-  - apiVersion: postgresql.cnpg.io/v1
-    kind: Cluster
-    current: has(status.conditions) && status.conditions.exists(c, c.type == 'Ready' && c.status == 'True' && c.reason == 'ClusterIsReady')
-  path: manifests/openbao/preinstall2/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: openbao-install
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: openbao-preinstall2
-    namespace: flux-system
-  - name: trustmanager-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/openbao/install/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: openbao-postinstall
-  namespace: flux-system
-spec:
-  dependsOn:
-  - name: openbao-install
-    namespace: flux-system
-  - name: nginxgatewayfabric-postinstall
-    namespace: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  interval: 10m
-  timeout: 5m
-  prune: true
-  wait: true
-  path: manifests/openbao/postinstall/overlays/lab
-...
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: pocketid-preinstall1
   namespace: flux-system
 spec:
   dependsOn:
-  - name: certmanager-postinstall1
+  - name: istio-install
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -591,7 +406,7 @@ spec:
   dependsOn:
   - name: pocketid-install
     namespace: flux-system
-  - name: nginxgatewayfabric-postinstall
+  - name: istio-postinstal2
     namespace: flux-system
   sourceRef:
     kind: GitRepository
@@ -607,11 +422,133 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: trivyoperator-install
+  name: grafana-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: istio-postinstall2
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/grafana/install/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kiali-install
   namespace: flux-system
 spec:
   dependsOn:
   - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/kiali/install/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kiali-postinstall
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: kiali-install
+    namespace: flux-system
+  - name: istio-postinstall2
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/kiali/postinstall/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kubestatemetrics-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/kubestatemetrics/install/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: prometheusnodeexporter-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/prometheusnodeexporter/install/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: victoriametricsk8sstack-preinstall
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: fluxoperator-postinstall
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/victoriametricsk8sstack/preinstall/overlays/lab
+...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: victoriametricsk8sstack-install
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: victoriametricsk8sstack-preinstall
     namespace: flux-system
   - name: longhorn-install
     namespace: flux-system
@@ -623,68 +560,30 @@ spec:
   timeout: 5m
   prune: true
   wait: true
-  path: manifests/trivyoperator/install/overlays/lab
+  path: manifests/victoriametricsk8sstack/install/overlays/lab
 ...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: headlamp-preinstall
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: certmanager-postinstall1
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/headlamp/preinstall/overlays/lab
-# ...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: headlamp-install
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: headlamp-preinstall
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/headlamp/install/overlays/lab
-# ...
-# ---
-# apiVersion: kustomize.toolkit.fluxcd.io/v1
-# kind: Kustomization
-# metadata:
-#   name: headlamp-postinstall
-#   namespace: flux-system
-# spec:
-#   dependsOn:
-#   - name: headlamp-install
-#     namespace: flux-system
-#   sourceRef:
-#     kind: GitRepository
-#     name: flux-system
-#     namespace: flux-system
-#   interval: 10m
-#   timeout: 5m
-#   prune: true
-#   wait: true
-#   path: manifests/headlamp/postinstall/overlays/lab
-# ...
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: victoriametricsk8sstack-postinstall
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: victoriametricsk8sstack-install
+    namespace: flux-system
+  - name: istio-postinstall2
+    namespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  interval: 10m
+  timeout: 5m
+  prune: true
+  wait: true
+  path: manifests/victoriametricsk8sstack/postinstall/overlays/lab
+...
 # ---
 # apiVersion: kustomize.toolkit.fluxcd.io/v1
 # kind: Kustomization
