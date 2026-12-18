@@ -15,6 +15,11 @@ spec:
       labels:
         app: coredns
     spec:
+      # https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy
+      # https://docs.siderolabs.com/talos/v1.14/networking/host-dns#forwarding-kube-dns-to-host-dns
+      # critical setting. leave at 'default'. allows this pod to forward queries to upstream resolvers.
+      # i have forwardKubeDNSToHost set to true on talos linux.
+      dnsPolicy: default
       affinity:
         podAntiAffinity:
           # setting to preferred instead of required so that scaling during updates can work correctly.

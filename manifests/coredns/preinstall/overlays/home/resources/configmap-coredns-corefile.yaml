@@ -16,19 +16,21 @@ data: # the capital C is intentional
       loop
       ready
       reload
+      prometheus :9153
+    }
+    . {
       health {
         lameduck 5s
       }
-    }
-    . {
-      forward . https://1.1.1.1 https://1.0.0.1 {
-        tls_servername cloudflare-dns.com
+      forward . /etc/resolv.conf {
+        max_concurrent 1000
       }
+      cache 30
       errors
       loadbalance
       log
       loop
       ready
       reload
-      cache 300
+      prometheus :9153
     }
