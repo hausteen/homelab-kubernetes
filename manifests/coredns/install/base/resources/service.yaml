@@ -19,7 +19,7 @@ spec:
       port: 53
       targetPort: 53
       protocol: TCP
-    - name: metrics
-      port: 9153
-      targetPort: 9153
-      protocol: TCP
+    # - name: metrics # do not enable this. it exposes the port outside the cluster, which i don't want
+    #   port: 9153
+    #   targetPort: 9153
+    #   protocol: TCP
