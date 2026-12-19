@@ -34,11 +34,18 @@ data:
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; A records
     ; an A record is very important to have for NS records so don't delete it. it solves a chicken and egg problem.
+    pfsense                         IN      A       192.168.1.1
+    unifi                           IN      A       192.168.1.2
+    pikvm                           IN      A       192.168.10.2
+    proxmox                         IN      A       192.168.20.2
     ns1                             IN      A       192.168.30.2
+    dns                             IN      A       192.168.30.2
     dhcp                            IN      A       192.168.30.3
     *.home                          IN      A       192.168.30.10
     *.lab                           IN      A       192.168.30.20
     *.testing                       IN      A       192.168.30.30
+    brother                         IN      A       192.168.80.2
+    arris                           IN      A       192.168.100.1
 
     ; ------------------------------------------------------------------------------------------------------------------------------------------
     ; TXT records
