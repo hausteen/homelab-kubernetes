@@ -10,8 +10,6 @@ spec:
       app: coredns
   template:
     metadata:
-      # annotations:
-        # ambient.istio.io/dns-capture: "false" # needed at the pod level. this makes it so that ztunnel does not try to proxy dns traffic and clobber my service
       labels:
         app: coredns
     spec:
@@ -60,11 +58,14 @@ spec:
             add:
             - NET_BIND_SERVICE
         ports:
-        - name: udp
+        - name: dns
           containerPort: 53
           protocol: UDP
-        - name: tcp
+        - name: dns-tcp
           containerPort: 53
+          protocol: TCP
+        - name: metrics
+          containerPort: 9153
           protocol: TCP
         - name: health
           containerPort: 8080
