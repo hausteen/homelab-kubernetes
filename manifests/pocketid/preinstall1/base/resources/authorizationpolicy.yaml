@@ -1,22 +1,19 @@
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: same-namespace-and-cnpg
+  name: allow-pocketid-to-cnpg
   namespace: pocketid
 spec:
   action: ALLOW
+  selector: # choose the pods that this rule applies to.
+    matchLabels:
+      cnpg.io/cluster: pocketid-db
   rules:
-    # Normal same-namespace communication
-  - from:
+  - from: # allow the pocketid server
     - source:
-        namespaces:
-        - pocketid
-    # CNPG operator management traffic
-  - from:
+        serviceAccounts: # format: namespace/serviceaccount
+        - pocketid/default # this is what pocketid uses currently
+  - from: # allow the cnpg control plane
     - source:
-        namespaces:
-        - cnpg-system
-    to:
-    - operation:
-        ports:
-        - "8000"
+        serviceAccounts: # format: namespace/serviceaccount
+        - cnpg-system/cnpg-controller-manager
