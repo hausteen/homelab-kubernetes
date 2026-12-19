@@ -11,7 +11,7 @@ spec:
     group: gateway.networking.k8s.io
     kind: Gateway
   hostnames:
-  - auth.lab.hunt.internal
+  - id.lab.hunt.internal
   rules:
   - matches:
     - path:

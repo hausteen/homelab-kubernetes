@@ -7,6 +7,7 @@ spec:
   clusterIP: None
   ports:
     - port: 80
+      name: http
       targetPort: 1411
       protocol: TCP
   selector:
