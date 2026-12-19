@@ -5,3 +5,4 @@ metadata:
   labels:
     istio.io/dataplane-mode: ambient
     # istio.io/use-waypoint: waypoint
+# this must stay in the mesh so that it can communicate with other databases in the mesh
