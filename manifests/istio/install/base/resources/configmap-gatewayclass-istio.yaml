@@ -6,6 +6,9 @@ metadata:
   labels:
     gateway.istio.io/defaults-for-class: istio
 data:
+  service: |
+    spec:
+      externalTrafficPolicy: Local
   deployment: |
     spec:
       replicas: 3
@@ -14,3 +17,7 @@ data:
           securityContext:
             seccompProfile:
               type: RuntimeDefault
+
+# externalTrafficPolicy: Local
+# when outside traffic reaches a node, there must be a gateway on
+# that node to handle the traffic. else the traffic gets dropped.
