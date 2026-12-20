@@ -11,13 +11,13 @@ spec:
   rules:
   - from: # allow the pocketid server
     - source:
-        serviceAccounts: # format: namespace/serviceaccount
-        - pocketid/default # this is what pocketid uses currently
+        principals:
+        - cluster.local/ns/pocketid/sa/default # this is what pocketid uses currently
   - from: # allow the database instances to communicate with each other
     - source:
-        serviceAccounts: # format: namespace/serviceaccount
-        - pocketid/pocketid-db
+        principals:
+        - cluster.local/ns/pocketid/sa/pocketid-db
   - from: # allow the cnpg control plane
     - source:
-        serviceAccounts: # format: namespace/serviceaccount
-        - cnpg-system/cnpg-controller-manager
+        principals:
+        - cluster.local/ns/cnpg-system/sa/cnpg-controller-manager
