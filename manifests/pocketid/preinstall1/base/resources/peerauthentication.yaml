@@ -2,7 +2,7 @@ apiVersion: security.istio.io/v1
 kind: PeerAuthentication
 metadata:
   name: istio-routing-layer4-enforcestrictmtls
-  namespace: pocketid
+  namespace: pocket-id
 spec:
   mtls:
     mode: STRICT

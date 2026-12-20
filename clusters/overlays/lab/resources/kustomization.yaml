@@ -368,8 +368,8 @@ spec:
   healthChecks:
   - apiVersion: postgresql.cnpg.io/v1
     kind: Cluster
-    name: pocketid-db
-    namespace: pocketid
+    name: pocket-id-db
+    namespace: pocket-id
   healthCheckExprs:
   - apiVersion: postgresql.cnpg.io/v1
     kind: Cluster

@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: pocket-id
+  namespace: pocket-id
+spec:
+  interval: 12h
+  url: oci://ghcr.io/pocket-id/charts/pocket-id
+  ref:
+    semver: 3.2.x

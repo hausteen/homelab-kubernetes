@@ -1,8 +1,8 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: pocketid-server-encryptionkey-creation
-  namespace: pocketid
+  name: pocket-id-server-encryptionkey-creation
+  namespace: pocket-id
 spec:
   template:
     spec:
@@ -13,7 +13,10 @@ spec:
         - "/bin/sh"
         args:
         - "-c"
-        - "kubectl create secret generic pocketid-server-encryptionkey --from-literal=encryption-key=\"$(openssl rand -base64 32)\""
+        - >
+          kubectl create secret generic pocket-id-secrets
+          --from-literal=ENCRYPTION_KEY="$(openssl rand -base64 32)"
+          --from-literal=DB_CONNECTION_STRING=postgres://app@pocket-id-db-rw.pocket-id.svc.cluster.local:5432/app?sslmode=disable
         securityContext:
           capabilities:
             drop:
@@ -28,7 +31,10 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       restartPolicy: Never
-# goal: we need a random encryption key, which is simply a long random string.
-# method: 'openssl rand 32' gives us the random bytes, which we base64 encode, which results in a string.
-# when the kubernetes secret is created, our base64 string is base64 encoded again.
-# when the pod consumes the secret, the secret is decoded once, giving the pod our base64 encoded string.
+# goals:
+#   we need a random encryption key, which is simply a long random string.
+#   we have to put the db connection string in here. the service mesh handles the security for us.
+# method:
+#   'openssl rand 32' gives us the random bytes, which we base64 encode, which results in a string.
+#   when the kubernetes secret is created, our base64 string is base64 encoded again.
+#   when the pod consumes the secret, the secret is decoded once, giving the pod our base64 encoded string.

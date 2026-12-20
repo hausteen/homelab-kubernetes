@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: pocketid
-  namespace: pocketid
+  name: pocket-id
+  namespace: pocket-id
 spec:
   selector:
     matchLabels:
-      app: pocketid
+      app: pocket-id
   updateStrategy:
     type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 1
   replicas: 1
-  serviceName: "pocketid-server-headless" # points to the headless service
+  serviceName: "pocket-id-server-headless" # points to the headless service
   minReadySeconds: 5
   template:
     metadata:
       labels:
-        app: pocketid
+        app: pocket-id
     spec:
       automountServiceAccountToken: false
       terminationGracePeriodSeconds: 10
@@ -73,9 +73,9 @@ spec:
         projected:
           sources:
           - secret:
-              name: pocketid-server-encryptionkey
+              name: pocket-id-server-encryptionkey
           # - secret:
-          #     name: pocketid-server-tls
+          #     name: pocket-id-server-tls
           #     items:
           #     - key: tls.crt
           #       path: tls.crt
@@ -89,7 +89,7 @@ spec:
   volumeClaimTemplates:
   - metadata:
       name: data-volume
-      namespace: pocketid
+      namespace: pocket-id
     spec:
       storageClassName: withoutreplication
       accessModes:

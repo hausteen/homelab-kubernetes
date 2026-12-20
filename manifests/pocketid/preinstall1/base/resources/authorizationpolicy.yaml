@@ -2,21 +2,21 @@ apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
   name: allow-access-to-database
-  namespace: pocketid
+  namespace: pocket-id
 spec:
   action: ALLOW
   selector: # choose the pods that this policy applies to.
     matchLabels:
-      cnpg.io/cluster: pocketid-db
+      cnpg.io/cluster: pocket-id-db
   rules:
   - from: # allow the pocketid server
     - source:
         principals:
-        - cluster.local/ns/pocketid/sa/default # this is what pocketid uses currently
+        - cluster.local/ns/pocket-id/sa/default # this is what pocketid uses currently
   - from: # allow the database instances to communicate with each other
     - source:
         principals:
-        - cluster.local/ns/pocketid/sa/pocketid-db
+        - cluster.local/ns/pocket-id/sa/pocket-id-db
   - from: # allow the cnpg control plane
     - source:
         principals:

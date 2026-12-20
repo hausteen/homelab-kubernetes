@@ -1,8 +1,8 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: pocketid-server-routing-dashboard
-  namespace: pocketid
+  name: pocket-id-server-routing-dashboard
+  namespace: pocket-id
 spec:
   parentRefs:
   - name: clusteringress-frontdoor
@@ -18,7 +18,7 @@ spec:
         type: PathPrefix
         value: /
     backendRefs:
-    - name: pocketid-server
+    - name: pocket-id-server
       port: 80
       weight: 1
       kind: Service

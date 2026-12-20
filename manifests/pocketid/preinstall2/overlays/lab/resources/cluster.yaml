@@ -1,8 +1,8 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: pocketid-db
-  namespace: pocketid
+  name: pocket-id-db
+  namespace: pocket-id
 spec:
   instances: 3
   postgresql:

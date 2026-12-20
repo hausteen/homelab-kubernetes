@@ -1,0 +1,43 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pocket-id
+  namespace: pocket-id
+spec:
+  interval: 15m
+  timeout: 5m
+  install:
+    crds: Create
+    createNamespace: false
+    serverSideApply: true
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 5m
+  upgrade:
+    crds: Create
+    serverSideApply: enabled
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 5m
+  releaseName: pocket-id
+  targetNamespace: pocket-id
+  chartRef:
+    kind: OCIRepository
+    name: pocket-id
+    namespace: pocket-id
+  values:
+    appUrl: https://id.lab.hunt.internal
+    existingSecret: pocket-id-secrets
+    ingress.enabled: false
+    replicaCount: 3
+    env:
+      FILE_BACKEND: database
+      TRUSTED_PLATFORM: "X-Forwarded-For" # i dont know if i need this.
+      LOG_LEVEL: "info" # debug
+      LOG_JSON: "true"
+      VERSION_CHECK_DISABLED: "true"
+      ANALYTICS_DISABLED: "true"
+      # OTEL_LOGS_EXPORTER: otlp
+      # OTEL_METRICS_EXPORTER: otlp
+      # OTEL_TRACES_EXPORTER: otlp
+      # OTEL_EXPORTER_OTLP_ENDPOINT: ""
