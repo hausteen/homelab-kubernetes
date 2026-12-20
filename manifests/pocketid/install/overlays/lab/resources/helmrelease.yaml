@@ -32,7 +32,7 @@ spec:
     replicaCount: 3
     env:
       FILE_BACKEND: database
-      TRUSTED_PLATFORM: "X-Forwarded-For" # i dont know if i need this.
+      TRUSTED_PLATFORM: "X-Envoy-External-Address" # this header gives the real client ip
       LOG_LEVEL: "info" # debug
       LOG_JSON: "true"
       VERSION_CHECK_DISABLED: "true"
@@ -41,3 +41,5 @@ spec:
       # OTEL_METRICS_EXPORTER: otlp
       # OTEL_TRACES_EXPORTER: otlp
       # OTEL_EXPORTER_OTLP_ENDPOINT: ""
+
+# helm show values oci://ghcr.io/pocket-id/charts/pocket-id
