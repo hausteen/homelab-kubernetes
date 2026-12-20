@@ -3,7 +3,3 @@ kind: Kustomization
 resources:
 - resources/ocirepository.yaml
 - resources/helmrelease.yaml
-# - resources/configmap.yaml
-# - resources/service-pocketid-server-normal.yaml
-# - resources/service-pocketid-server-headless.yaml
-# - resources/statefulset.yaml
