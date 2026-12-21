@@ -426,6 +426,8 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: longhorn-install
+    namespace: flux-system
   - name: istio-postinstall2
     namespace: flux-system
   sourceRef:
