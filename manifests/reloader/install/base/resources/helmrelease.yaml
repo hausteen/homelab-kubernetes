@@ -1,0 +1,49 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: reloader
+  namespace: reloader
+spec:
+  interval: 15m
+  timeout: 5m
+  install:
+    crds: Create
+    createNamespace: false
+    serverSideApply: true
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 5m
+  upgrade:
+    crds: Create
+    serverSideApply: enabled
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 5m
+  releaseName: reloader
+  targetNamespace: reloader
+  chartRef:
+    kind: HelmChart
+    name: reloader
+    namespace: reloader
+  values:
+    reloader:
+      reloadStrategy: annotations # needed so that gitops tools don't fight with reloader
+      logFormat: json
+      logLevel: info # Log level to use (trace, debug, info, warning, error, fatal and panic)
+      readOnlyRootFileSystem: true # this is intentionally here.
+      deployment:
+        containerSecurityContext:
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          limits:
+            cpu: "100m"
+            memory: "512Mi"
+          requests:
+            cpu: "10m"
+            memory: "50Mi"
+
+# https://github.com/stakater/Reloader/blob/v2/deployments/kubernetes/chart/reloader/values.yaml

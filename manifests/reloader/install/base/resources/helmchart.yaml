@@ -1,0 +1,13 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmChart
+metadata:
+  name: reloader
+  namespace: reloader
+spec:
+  chart: reloader
+  version: "2.2.21"
+  sourceRef:
+    kind: HelmRepository
+    name: stakater
+  interval: 24h
+  reconcileStrategy: ChartVersion
