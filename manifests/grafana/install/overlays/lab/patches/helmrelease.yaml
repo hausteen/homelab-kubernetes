@@ -1,0 +1,14 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: grafana
+  namespace: grafana
+spec:
+  values:
+    grafana.ini:
+      server:
+        root_url: https://grafana.lab.hunt.internal
+      auth.generic_oauth:
+        auth_url: https://id.lab.hunt.internal/authorize
+        token_url: https://id.lab.hunt.internal/api/oidc/token
+        api_url: https://id.lab.hunt.internal/api/oidc/userinfo

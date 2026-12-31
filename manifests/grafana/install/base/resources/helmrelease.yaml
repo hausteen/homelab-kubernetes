@@ -37,10 +37,23 @@ spec:
     initChownData: # init container is failing the restricted namespace requirements
       enabled: false
     grafana.ini:
-      auth.anonymous: # this lets you have anonymous access to the dashboards as read only. the login password is dynamically generated in a secret
+      server:
+        root_url: placeholder # like https://grafana.lab.hunt.internal
+      auth.generic_oauth:
         enabled: true
-        org_name: Main Org. # default organization
-        org_role: Viewer
+        client_id: grafana
+        client_secret: "" # public client. there is no secret
+        use_pkce: true
+        scopes: openid,profile,email,groups # grafana roles (pulled from groups) should be one of None / Viewer / Editor/ Admin / GrafanaAdmin
+        auth_url: placeholder # like https://id.lab.hunt.internal/authorize
+        token_url: placeholder # like https://id.lab.hunt.internal/api/oidc/token
+        api_url: placeholder # like https://id.lab.hunt.internal/api/oidc/userinfo
+        login_attribute_path: preferred_username
+        email_attribute_path: email
+        use_refresh_token: true
+        tls_skip_verify_insecure: true
+        allow_sign_up: true
+        # login_prompt: consent
     analytics:
       reporting_enabled: false
       check_for_updates: false
