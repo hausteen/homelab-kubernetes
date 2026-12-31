@@ -1,0 +1,14 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-access-to-kea-control-socket
+  namespace: kea
+spec: {}
+  # action: ALLOW
+  # rules:
+  # - from: # allow kea-exporter
+  #   - source:
+  #       principals:
+  #       - cluster.local/ns/keaexporter/sa/default
+
+# for now do a default deny everything.

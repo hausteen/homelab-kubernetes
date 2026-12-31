@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kea-dhcp-controlsocket
+  namespace: kea
+spec:
+  selector:
+    app: kea-dhcp
+  ports:
+  - name: http
+    port: 8004
+    targetPort: 8004
+    protocol: TCP
+# this service is intentionally kept inside the cluster
+# since its the control socket. I'll enforce security
+# through the service mesh.

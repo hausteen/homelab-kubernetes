@@ -1,0 +1,105 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kea-dhcp
+  namespace: kea
+  annotations:
+    configmap.reloader.stakater.com/reload: kea-dhcp-config # this will force a rollout when the configmap changes since kea won't do it by itself.
+spec:
+  replicas: 1 # this isn't currently built to handle HA so only use one replica.
+  selector:
+    matchLabels:
+      app: kea-dhcp
+  template:
+    metadata:
+      labels:
+        app: kea-dhcp
+    spec:
+      affinity:
+        podAntiAffinity:
+          # setting to preferred instead of required so that scaling during updates can work correctly.
+          # i only have 3 worker nodes, which means i can't have more than 3 pods total if i go the required route.
+          # during an update, I'll have 4 pods. going the preferred route solves this problem by loadbalancing as best as possible.
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              topologyKey: "kubernetes.io/hostname"
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - kea-dhcp
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsGroup: 101 # kea user group
+        runAsUser: 100 # kea user id
+        fsGroup: 101 # kea user group
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: kea-dhcp4
+        image: docker.cloudsmith.io/isc/docker/kea-dhcp4:3.2.1
+        command:
+        - kea-dhcp4
+        args:
+        # '-X' disables security restrictions. The server will still check
+        # for violations but will emit warning logs when they are found rather
+        # than fail with an error. This is fine becasue i'm using a service
+        # mesh to handle the security to and from the http control socket.
+        # i do not want any passwords and i don't want to manage tls certs.
+        - -X
+        - -c
+        - /etc/kea/kea-dhcp4.conf
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          # capabilities: # this is the problem with the binary saying operation not permitted...
+          #   drop:
+          #   - ALL
+          #   add:
+          #   - NET_BIND_SERVICE
+        ports:
+        - name: dhcp
+          containerPort: 67
+          protocol: UDP
+        - name: http
+          containerPort: 8004
+          protocol: TCP
+        volumeMounts:
+        - name: config
+          mountPath: /etc/kea/
+        - name: leases
+          mountPath: /var/lib/kea/
+        - name: run
+          mountPath: /var/run/kea/
+        - name: tmp
+          mountPath: /tmp
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+      volumes:
+      - name: config # kea config file
+        configMap:
+          name: kea-dhcp-config
+      - name: leases # kea dhcp leases
+        emptyDir: {}
+      - name: run # kea process id lock file
+        emptyDir: {}
+      - name: tmp
+        emptyDir: {}
+
+# notes:
+# High Availability:
+#   technically i can get it to run in ha mode if I use a postgres database however:
+#     - you have to initialize the database with kea-admin and do that through a job / init container.
+#     - you have to manage the schema versions and keep that in sync / updated with some out of band tool.
+#     - you have to use the shared leases database style.
+#   its a bit too much for me to manage and care for right now. most of my use cases will use host reservations
+#   so the leases would rarely be used. if the kea server does go down, it'll be spun up again and i only lose the
+#   most recent leases that aren't host reservations. the client devices will get new leases when they ask for a new lease.

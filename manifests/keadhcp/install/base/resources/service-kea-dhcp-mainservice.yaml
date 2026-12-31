@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kea-dhcp-mainservice
+  namespace: kea
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.30.4
+    lbipam.cilium.io/ips: 192.168.30.4
+spec:
+  type: LoadBalancer
+  selector:
+    app: kea-dhcp
+  ports:
+  - name: dhcp
+    port: 67
+    targetPort: 67
+    protocol: UDP
+# i'm intentionally exposing this outside the
+# cluster since istio cant deal with udp traffic
