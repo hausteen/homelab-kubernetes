@@ -42,7 +42,7 @@ spec:
       auth.generic_oauth:
         enabled: true
         client_id: grafana
-        client_secret: "" # public client. there is no secret
+        # client_secret: "" # public client. there is no secret
         use_pkce: true
         scopes: openid,profile,email,groups # grafana roles (pulled from groups) should be one of None / Viewer / Editor/ Admin / GrafanaAdmin
         auth_url: placeholder # like https://id.lab.hunt.internal/authorize
