@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chrony
+  namespace: chrony
+spec:
+  replicas: 1 # this isn't currently built to handle HA so only use one replica.
+  selector:
+    matchLabels:
+      app: chrony
+  template:
+    metadata:
+      labels:
+        app: chrony
+    spec:
+      affinity:
+        podAntiAffinity:
+          # setting to preferred instead of required so that scaling during updates can work correctly.
+          # i only have 3 worker nodes, which means i can't have more than 3 pods total if i go the required route.
+          # during an update, I'll have 4 pods. going the preferred route solves this problem by loadbalancing as best as possible.
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              topologyKey: "kubernetes.io/hostname"
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - chrony
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsGroup: 101
+        runAsUser: 100
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: chrony
+        image: simonrupf/chronyd:latest-nts
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            add:
+            - NET_BIND_SERVICE
+            drop:
+            - ALL
+        env:
+        - name: NTP_SERVERS
+          value: us.pool.ntp.org
+        - name: ENABLE_NTS # only enable it if all upstream ntp servers support it
+          value: "false"
+        - name: LOG_LEVEL
+          value: "0" # 0 (informational), 1 (warning), 2 (non-fatal error), 3 (fatal error)
+        ports:
+        - name: ntp
+          containerPort: 123
+          protocol: UDP
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+      volumes:
+      - name: tmp
+        emptyDir: {}

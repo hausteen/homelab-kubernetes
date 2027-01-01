@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chrony
+  namespace: chrony
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.30.3
+    lbipam.cilium.io/ips: 192.168.30.3
+spec:
+  type: LoadBalancer
+  selector:
+    app: chrony
+  ports:
+  - name: ntp
+    port: 123
+    targetPort: 123
+    protocol: UDP
