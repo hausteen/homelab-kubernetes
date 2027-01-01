@@ -7,4 +7,4 @@ spec:
   interval: 12h
   url: oci://ghcr.io/pocket-id/charts/pocket-id
   ref:
-    semver: 3.2.x
+    semver: 3.x.x
