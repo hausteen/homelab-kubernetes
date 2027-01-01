@@ -44,16 +44,19 @@ spec:
         client_id: grafana
         # client_secret: "" # public client. there is no secret
         use_pkce: true
-        scopes: openid,profile,email,groups # grafana roles (pulled from groups) should be one of None / Viewer / Editor/ Admin / GrafanaAdmin
+        scopes: openid,profile,email,groups
         auth_url: placeholder # like https://id.lab.hunt.internal/authorize
         token_url: placeholder # like https://id.lab.hunt.internal/api/oidc/token
         api_url: placeholder # like https://id.lab.hunt.internal/api/oidc/userinfo
         login_attribute_path: preferred_username
         email_attribute_path: email
+        role_attribute_path: "contains(groups[*], 'GrafanaAdmin') && 'GrafanaAdmin' || contains(groups[*], 'GrafanaEditor') && 'Editor' || contains(groups[*], 'GrafanaViewer') && 'Viewer' || ''"
+        role_attribute_strict: true
+        skip_org_role_sync: false
+        allow_assign_grafana_admin: true
         use_refresh_token: true
         tls_skip_verify_insecure: true
         allow_sign_up: true
-        # login_prompt: consent
     analytics:
       reporting_enabled: false
       check_for_updates: false
